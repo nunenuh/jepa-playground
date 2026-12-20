@@ -1,56 +1,84 @@
 name: Experiment
-description: A question the playground answers with a run (a new NN_name/ folder or a new part of one).
+description: A question answered by a run. Written and frozen before the run (pre-registration), filled in after.
 title: "exp: "
 labels: [experiment]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill the first four sections **before running anything** and do not change them afterwards.
+        Changes go in *Deviations*. The last two sections are filled after the run.
   - type: textarea
     id: question
     attributes:
-      label: Question
-      description: One question, in plain words, and why it matters (which earlier finding or blocker it follows from).
+      label: Question and why it matters
+      description: One question in plain words, and the earlier finding or open problem it follows from.
     validations:
       required: true
   - type: textarea
-    id: criteria
+    id: prior
     attributes:
-      label: Pass / fail, set before running
+      label: What is already known
+      description: Papers, repos and our own experiments checked first (search before building), and what they already answer. Say what is new here.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and prediction
+      description: What you expect and why, with a number or a direction. A result that surprises you is the interesting one.
+      placeholder: "H: … Expect: A beats B on <metric> by at least <margin>, because …"
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Analysis plan (frozen)
       description: >-
-        One line each, numbered R-1, R-2 … Say what number counts as "yes", "no" and "inconclusive",
-        and what each would mean. Written before the run, so the result can't move the goalposts.
+        The primary metric (one), the comparison, number of seeds, and the rule that turns a number into
+        yes / no / inconclusive. Numbered R-1, R-2 … Name known confounds and how each is controlled.
+        Secondary or exploratory analyses are labelled as such.
       placeholder: |
-        - R-1: If model A beats baseline B on <metric> by more than <margin> over 3 seeds, then …
-        - R-2: If not, then … (still report it)
+        - Primary metric: …  Seeds: 3  Comparison: …
+        - R-1: If …, then confirmed. If …, then refuted. Otherwise inconclusive.
+        - Confound: … controlled by …
     validations:
       required: true
   - type: textarea
     id: baselines
     attributes:
       label: Baselines and controls
-      description: What it is compared with (untrained model, random encoder, simple method, the authors' own numbers). Seeds.
+      description: What it is compared with (untrained or random model, a simple method, the authors' numbers). A comparison without a baseline is not a result.
     validations:
       required: true
   - type: textarea
     id: setup
     attributes:
-      label: Setup and budget
-      description: Data, models, hardware (Colab T4/A100, laptop), rough run time. Stop rule — when we give up or cut scope.
+      label: Setup, budget and stop rule
+      description: Data, models, hardware (Colab / laptop), time, and when to stop or cut scope. Pin versions (library commits, data hash, seed list).
     validations:
       required: true
+  - type: textarea
+    id: deviations
+    attributes:
+      label: Deviations
+      description: Anything changed after the run started, with the date and why. Empty is fine.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome (after the run)
+      description: |
+        Confirmed / refuted / inconclusive for each R-n, with the numbers, mean ± spread over seeds.
+        Report failures and surprises. Link the run (Colab, logs), the commit and `assets/results.json`.
   - type: textarea
     id: done
     attributes:
       label: Done when
-      description: Follows EXPERIMENT_STANDARD.md.
       value: |
-        - [ ] `NN_name/name.py` (jupytext) + generated `.ipynb`
-        - [ ] `assets/results.json` with the raw numbers
-        - [ ] The five pictures (architecture, data, training curves, key result, intuitive)
-        - [ ] README with before/after table, "What it shows" (including what failed)
+        - [ ] Every R-n has an outcome above, including the ones that failed
+        - [ ] `NN_name/name.py` (jupytext) + generated `.ipynb`, no outputs committed
+        - [ ] `assets/results.json` with raw numbers, config and git commit
+        - [ ] Figures per `EXPERIMENT_STANDARD.md`; one metric per axis, error bars over seeds
+        - [ ] README "What it shows" lists what did not work and the limits of the claim
+        - [ ] Runs from a clean Colab with the pinned versions
         - [ ] Root README and ROADMAP updated
-    validations:
-      required: true
-  - type: textarea
-    id: out
-    attributes:
-      label: Not in scope
-      description: What this will not do, and where that belongs instead.
