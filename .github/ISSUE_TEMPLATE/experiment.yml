@@ -1,0 +1,56 @@
+name: Experiment
+description: A question the playground answers with a run (a new NN_name/ folder or a new part of one).
+title: "exp: "
+labels: [experiment]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One question, in plain words, and why it matters (which earlier finding or blocker it follows from).
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Pass / fail, set before running
+      description: >-
+        One line each, numbered R-1, R-2 … Say what number counts as "yes", "no" and "inconclusive",
+        and what each would mean. Written before the run, so the result can't move the goalposts.
+      placeholder: |
+        - R-1: If model A beats baseline B on <metric> by more than <margin> over 3 seeds, then …
+        - R-2: If not, then … (still report it)
+    validations:
+      required: true
+  - type: textarea
+    id: baselines
+    attributes:
+      label: Baselines and controls
+      description: What it is compared with (untrained model, random encoder, simple method, the authors' own numbers). Seeds.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and budget
+      description: Data, models, hardware (Colab T4/A100, laptop), rough run time. Stop rule — when we give up or cut scope.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Follows EXPERIMENT_STANDARD.md.
+      value: |
+        - [ ] `NN_name/name.py` (jupytext) + generated `.ipynb`
+        - [ ] `assets/results.json` with the raw numbers
+        - [ ] The five pictures (architecture, data, training curves, key result, intuitive)
+        - [ ] README with before/after table, "What it shows" (including what failed)
+        - [ ] Root README and ROADMAP updated
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Not in scope
+      description: What this will not do, and where that belongs instead.

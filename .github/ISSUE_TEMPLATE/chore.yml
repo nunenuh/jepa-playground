@@ -1,0 +1,18 @@
+name: Chore
+description: Tooling, docs, dependencies or cleanup; no experiment result changes.
+title: "chore: "
+labels: [chore]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: One checkable line each.
+    validations:
+      required: true
