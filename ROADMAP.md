@@ -83,11 +83,28 @@ repo's unique contribution.
 
 Effort: ~1–2 days. GPU: T4 or A100.
 
-### 5. 💡 Later
+### 5. ⏳ 11: physics inside the world model (LeHami)
+
+[LeHami](https://rominay.github.io/lehami-website/) swaps LeWM's predictor for
+a Hamiltonian one: the latent is position + speed, stepped by an energy rule
+that can't shrink or merge states. It targets 09's Velocity Blind Spot.
+Plan: [11_lehami/PLAN.md](11_lehami/PLAN.md); pass/fail lines are in the
+[epic](https://github.com/nunenuh/jepa-playground/issues/4).
+
+- [ ] Reproduce LeHami vs LeWM on the actuated pendulum ([issue](https://github.com/nunenuh/jepa-playground/issues/1))
+- [ ] Energy as a "physics is broken" alarm, vs 09's prediction surprise ([issue](https://github.com/nunenuh/jepa-playground/issues/2))
+- [ ] Learned friction in a LeHami latent, on damped pendulums ([issue](https://github.com/nunenuh/jepa-playground/issues/3))
+- [x] ~~Physics or just speed?~~ already done by the authors ("LeWM + SG", 5 environments, 3 seeds)
+- [ ] ~~Push-T~~ not planned until the friction part passes
+
+Effort: ~1–2 days. GPU: T4/A100, small models.
+
+### 6. 💡 Later
 
 | Idea | Why later |
 |---|---|
 | H-JEPA training (evaluation done in 09 Part 5) | Heavy: 22–90 GB data, multi-level training; planned for the game-agent spin-off |
+| LeHami as the bottom level of H-JEPA | Only if 11 shows it helps; belongs in the game-agent spin-off |
 | LeWAM (world + action model) | After 09; needs robot data and flow matching |
 | V-JEPA 2.1 / ViT-giant on IntPhys 2 | Only if 08 Part 2 lands far below the paper |
 | jepa.cpp: run a JEPA guardrail on a laptop / edge device | Deployment story for 10 |

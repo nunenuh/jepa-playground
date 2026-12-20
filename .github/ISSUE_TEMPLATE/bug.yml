@@ -1,0 +1,37 @@
+name: Bug
+description: A notebook, script or result that is wrong, or won't run.
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The error or the wrong number. Paste the traceback; no keys or tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Exact command or notebook cell, seed, and the data it needs.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Colab (GPU type) or local, Python and library versions, commit.
+    validations:
+      required: true
+  - type: textarea
+    id: affects
+    attributes:
+      label: Does it change a published result?
+      description: If yes, which table or figure, and by how much. A wrong result gets corrected in the README, not hidden.
